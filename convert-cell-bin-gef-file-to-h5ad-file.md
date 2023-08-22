@@ -6,7 +6,7 @@ import warnings
 import os
 
 # Load the data frame from Excel
-data_file_path = r'/home/zhang/spinalcord_stereoseq/info_chip_cropping_v2.xlsx'
+data_file_path = r'XXXXXXXXXXXXXXXX.xlsx'
 df = pd.read_excel(data_file_path)
 
 # Filter out the warnings
@@ -14,7 +14,7 @@ warnings.filterwarnings('ignore')
 
 # Define a list of file paths
 file_list = [
-    '/media/zhang/Elements1/cell_bin_gef/B01204C2.cellbin.gef'
+    'XXXXXXXXXXXXX.cellbin.gef'
 ]
 
 # Iterate over rows in the data frame
@@ -33,7 +33,7 @@ for idx, row in df.iterrows():
             data.plt.spatial_scatter(show_ticks=True)
 
             # Define the output file path and save data
-            output_folder = '/media/zhang/Elements1/spinalcord_gef_files/B01204C2/'
+            output_folder = 'XXXXXXXXXXXXXXXXXXXX'
             output_file_name = f"{row['segment']}_{row['location_chip']}_{row['id_chip']}.cellbin.h5ad"
             output_path = os.path.join(output_folder, output_file_name)
             
