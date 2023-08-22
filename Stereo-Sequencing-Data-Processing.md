@@ -16,12 +16,20 @@ This document provides an overview of the script designed to process spinal cord
 ### 3. Create a tissue segmentation using labelme based on bin1 plot, here in the bin1 plot exported image, each pixel corresponding to 1 unit in the chip. The labelme segmentation coordiante could be directly applied to the gene matrix cutting.
 
 
-
 ### 4. Voronoi Generation based on cell bin center
 - **Objective:** Redefine spatial regions based on cell bin centers and re-allocate the Bin1 data into these newly defined cell bins.
 - **Procedure:** 
   - The script creates new Voronoi tessellations using the centers of the cell bins.
   - Regions outside the tissue segmentation will be filtered out.
+
+### 5. Obtaining offset coordinate for all sections.
+  - Offset the cell bin json file coordinate based on the bin1 h5ad minx and min y that all the json polygon could be coupled with the bin1 cropped image. 
+  - Offset the h5ad bin1 file for following up processing. 
+  - then we need to get the minx and miny from the cropped bin1 h5ad files
+
+
+
+
 
 
 
