@@ -13,14 +13,25 @@ This document provides an overview of the script designed to process spinal cord
     2. Cell bin data (also with the `.gef` extension).
   - After processing, the cropped results are saved as `.h5ad` files, which are suitable for downstream analysis.
 
-### 3. Voronoi Regeneration and Rebinning:
+### 3. Create a tissue segmentation using labelme based on bin1 plot, here in the bin1 plot exported image, each pixel corresponding to 1 unit in the chip. The labelme segmentation coordiante could be directly applied to the gene matrix cutting.
+
+
+
+### 4. Voronoi Generation based on cell bin center
 - **Objective:** Redefine spatial regions based on cell bin centers and re-allocate the Bin1 data into these newly defined cell bins.
 - **Procedure:** 
   - The script creates new Voronoi tessellations using the centers of the cell bins.
+  - Regions outside the tissue segmentation will be filtered out.
+
+
+
+
+
+### 5. Cell Cut
   - The Bin1 data is then rebinned according to these new cell bin divisions.
   - This process, known as "cell cut," ensures a more accurate representation of the spatial RNA data.
 
-### 4. [Additional processes or steps would be elaborated upon here.]
+
 
 ---
 
