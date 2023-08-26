@@ -242,3 +242,59 @@ directory = r'G:\My Drive\Project\[1] Spinal Cord Spatial Transcriptome\h5ad\sec
 process_files_in_directory(directory)
 
 ```
+
+## Wiki Page: Spatial Transcriptomics Cell Merging
+
+### Overview
+
+The provided script is engineered to process spatial transcriptomics data. Its main goal is to merge cells based on polygon shapes defined in a JSON file. The merging is performed for each cell that resides within these polygons.
+
+### Dependencies
+
+- `numpy`: For numerical operations and data structures.
+- `scanpy`: A library to handle single-cell genomics data.
+- `json`: For reading and processing JSON files.
+- `pandas`: For data manipulation and structure.
+- `shapely`: Provides geometric objects and operations, specifically used for polygons.
+- `scipy`: Handles sparse matrix operations.
+- `rtree`: Provides efficient spatial indexing.
+- `os`: Interacts with the operating system, especially for file and directory operations.
+
+### Key Functions
+
+1. **`load_h5ad(filename)`**:
+    - **Input**: Path to the `.h5ad` file.
+    - **Output**: An AnnData object.
+    - **Description**: Loads an `.h5ad` file which is typically used in single-cell genomics.
+
+2. **`load_json_shapes(json_file_path)`**:
+    - **Input**: Path to the JSON file.
+    - **Output**: A list of shapes defined in the JSON. Each shape contains a list of points.
+    - **Description**: Reads a JSON file and retrieves the polygon shapes.
+
+3. **`merge_cells_based_on_polygons(adata, shapes)`**:
+    - **Input**: An AnnData object and a list of shapes.
+    - **Output**: A new AnnData object with merged cells.
+    - **Description**: Merges cells based on polygons. If a cell's coordinates fall within a polygon, its data is merged. The function utilizes an R-tree spatial index for efficient querying.
+
+4. **`get_prefix_from_filename(filename)`**:
+    - **Input**: Filename string.
+    - **Output**: Extracted prefix of the filename.
+    - **Description**: Strips out the `.cellbin_v2` from the filename to get the prefix.
+
+5. **`process_files_in_directory(directory)`**:
+    - **Input**: Path to the directory containing `.h5ad` and `.json` files.
+    - **Description**: Processes all `.h5ad` files in the specified directory. For each `.h5ad` file, it searches for a corresponding `.json` file containing polygon shapes. Cells in the `.h5ad` file are then merged based on these polygons, and the result is saved as a new `.h5ad` file.
+
+### Execution Flow
+
+The script starts by setting the `directory` variable to a path containing `.h5ad` and `.json` files. The `process_files_in_directory(directory)` function is then called to process all the files in the set directory. For each `.h5ad` file, the script:
+
+- Searches for a corresponding `.json` file.
+- Loads the AnnData object from the `.h5ad` file and the shapes from the `.json` file.
+- Merges the cells based on the polygons.
+- Saves the merged data into a new `.h5ad` file.
+
+### Conclusion
+
+This script is a comprehensive solution for researchers working with spatial transcriptomics data who wish to merge cells based on predefined polygon shapes. It leverages efficient spatial querying using R-trees to make the process fast and efficient.
